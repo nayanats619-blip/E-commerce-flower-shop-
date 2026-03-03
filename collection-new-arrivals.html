@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blossom Boutique | New Arrivals Collection</title>
+<style>
+  body { font-family:'Segoe UI',sans-serif; background:#fff4f7; margin:0; padding:0; color:#333; }
+  header { padding:20px 10%; background:rgba(255,255,255,0.95); position:sticky; top:0; box-shadow:0 4px 12px rgba(0,0,0,0.05); display:flex; justify-content:space-between; align-items:center; z-index:1000; }
+  header h1 { color:#b56576; }
+  nav a { margin-left:20px; font-weight:bold; color:#333; text-decoration:none; position:relative; }
+  nav a::after { content:""; position:absolute; width:0; height:2px; background:#b56576; bottom:-5px; left:0; transition:0.3s; }
+  nav a:hover::after { width:100%; }
+  main { padding:60px 10%; }
+  h2 { color:#b56576; font-size:2.5rem; margin-bottom:40px; text-align:center; }
+  .products-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px; }
+  .product-card { background:white; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1); overflow:hidden; text-align:center; transition:0.3s; }
+  .product-card:hover { transform:scale(1.05); }
+  .product-card img { width:100%; height:180px; object-fit:cover; }
+  .product-info { padding:15px; }
+  .product-info h3 { color:#b56576; margin-bottom:10px; }
+  .product-info p { font-weight:bold; margin-bottom:15px; font-size:1.1rem; }
+  .product-info button { padding:10px 20px; background:#b56576; color:white; border:none; border-radius:25px; cursor:pointer; font-weight:bold; transition:background 0.3s; }
+  .product-info button:hover { background:#7b2d26; }
+  footer { background:#b56576; color:white; text-align:center; padding:20px; margin-top:60px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Blossom Boutique</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="category.html">Categories</a>
+    <a href="offer.html">Offers</a>
+    <a href="cart.html">Cart</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="contact.html">Contact</a>
+  
+  </nav>
+</header>
+
+<main>
+  <h2>New Arrivals Collection</h2>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <img src="https://i.etsystatic.com/22242257/r/il/9a03ce/3370300278/il_794xN.3370300278_gr5c.jpg" alt="Spring Wildflower Mix" />
+      <div class="product-info">
+        <h3>Spring Wildflower Mix</h3>
+        <p>$95.00</p>
+        <button data-name="Spring Wildflower Mix" data-price="95" data-image="https://i.etsystatic.com/22242257/r/il/9a03ce/3370300278/il_794xN.3370300278_gr5c.jpg">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://img.freepik.com/premium-photo/tranquil-elegance-lavender-bouquet-purple-blooms-serene-arrangement_271410-2115.jpg" alt="Fresh Lavender Bouquet" />
+      <div class="product-info">
+        <h3>Fresh Lavender Bouquet</h3>
+        <p>$85.00</p>
+        <button data-name="Fresh Lavender Bouquet" data-price="85" data-image="https://img.freepik.com/premium-photo/tranquil-elegance-lavender-bouquet-purple-blooms-serene-arrangement_271410-2115.jpg">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://i.etsystatic.com/25579103/r/il/6cb376/2815015739/il_794xN.2815015739_fqjo.jpg" alt="Peachy Rose Combo" />
+      <div class="product-info">
+        <h3>Peachy Rose Combo</h3>
+        <p>$120.00</p>
+        <button data-name="Peachy Rose Combo" data-price="120" data-image="https://i.etsystatic.com/25579103/r/il/6cb376/2815015739/il_794xN.2815015739_fqjo.jpg">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://img.freepik.com/premium-photo/sun-kissed-daisies-embrace-light_1170794-88229.jpg" alt="Sun-Kissed Daisies" />
+      <div class="product-info">
+        <h3>Sun-Kissed Daisies</h3>
+        <p>$75.00</p>
+        <button data-name="Sun-Kissed Daisies" data-price="75" data-image="https://img.freepik.com/premium-photo/sun-kissed-daisies-embrace-light_1170794-88229.jpg">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://image.floranext.com/instances/banistersflowers_com/catalog/product/i/m/img_7813_67b650d1d4780.jpg.webp?h=800&w=800&r=255&g=255&b=255" alt="Blushing Orchids" />
+      <div class="product-info">
+        <h3>Blushing Orchids</h3>
+        <p>$110.00</p>
+        <button data-name="Blushing Orchids" data-price="110" data-image="https://image.floranext.com/instances/banistersflowers_com/catalog/product/i/m/img_7813_67b650d1d4780.jpg.webp?h=800&w=800&r=255&g=255&b=255">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Blossom Boutique | Bloom With Love
+</footer>
+
+<script>
+// Add to Cart using localStorage
+const buttons = document.querySelectorAll('button[data-name]');
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const name = btn.dataset.name;
+    const price = parseFloat(btn.dataset.price);
+    const image = btn.dataset.image;
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price, image });
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    alert(`${name} has been added to your cart!`);
+  });
+});
+</script>
+
+</body>
+</html>

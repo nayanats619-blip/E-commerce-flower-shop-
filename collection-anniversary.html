@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blossom Boutique | Anniversary Collection</title>
+<style>
+  body { font-family:'Segoe UI',sans-serif; background:#fff4f7; margin:0; padding:0; color:#333; }
+  header { padding:20px 10%; background:rgba(255,255,255,0.95); position:sticky; top:0; box-shadow:0 4px 12px rgba(0,0,0,0.05); display:flex; justify-content:space-between; align-items:center; z-index:1000; }
+  header h1 { color:#b56576; }
+  nav a { margin-left:20px; font-weight:bold; color:#333; text-decoration:none; position:relative; }
+  nav a::after { content:""; position:absolute; width:0; height:2px; background:#b56576; bottom:-5px; left:0; transition:0.3s; }
+  nav a:hover::after { width:100%; }
+  main { padding:60px 10%; }
+  h2 { color:#b56576; font-size:2.5rem; margin-bottom:40px; text-align:center; }
+  .products-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px; }
+  .product-card { background:white; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1); overflow:hidden; text-align:center; transition:0.3s; }
+  .product-card:hover { transform:scale(1.05); }
+  .product-card img { width:100%; height:180px; object-fit:cover; }
+  .product-info { padding:15px; }
+  .product-info h3 { color:#b56576; margin-bottom:10px; }
+  .product-info p { font-weight:bold; margin-bottom:15px; font-size:1.1rem; }
+  .product-info button { padding:10px 20px; background:#b56576; color:white; border:none; border-radius:25px; cursor:pointer; font-weight:bold; transition:background 0.3s; }
+  .product-info button:hover { background:#7b2d26; }
+  footer { background:#b56576; color:white; text-align:center; padding:20px; margin-top:60px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Blossom Boutique</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="category.html">Categories</a>
+    <a href="offer.html">Offers</a>
+    <a href="cart.html">Cart</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="contact.html">Contact</a>
+  
+  </nav>
+</header>
+
+<main>
+  <h2>Anniversary Collection</h2>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.K9m_AoP8ho_Bjxn1G-ImLwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Romantic Roses Bouquet" />
+      <div class="product-info">
+        <h3>Romantic Roses Bouquet</h3>
+        <p>$120.00</p>
+        <button data-name="Romantic Roses Bouquet" data-price="120" data-image="https://tse1.mm.bing.net/th/id/OIP.K9m_AoP8ho_Bjxn1G-ImLwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://thumbs.dreamstime.com/b/heart-shaped-bouquet-vibrant-lilies-lush-flowers-perfect-romantic-occasions-celebrations-love-367573254.jpg" alt="Love Heart Lilies" />
+      <div class="product-info">
+        <h3>Love Heart Lilies</h3>
+        <p>$90.00</p>
+        <button data-name="Love Heart Lilies" data-price="90" data-image="https://thumbs.dreamstime.com/b/heart-shaped-bouquet-vibrant-lilies-lush-flowers-perfect-romantic-occasions-celebrations-love-367573254.jpg">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://img.freepik.com/premium-psd/bouquet-pink-tulips_76964-34688.jpg" alt="Elegant Tulips" />
+      <div class="product-info">
+        <h3>Elegant Tulips</h3>
+        <p>$80.00</p>
+        <button data-name="Elegant Tulips" data-price="80" data-image="https://img.freepik.com/premium-psd/bouquet-pink-tulips_76964-34688.jpg">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.DtJemzXjKhN3MW87stUNtgHaHU?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sweet Peonies" />
+      <div class="product-info">
+        <h3>Sweet Peonies</h3>
+        <p>$100.00</p>
+        <button data-name="Sweet Peonies" data-price="100" data-image="https://tse1.mm.bing.net/th/id/OIP.DtJemzXjKhN3MW87stUNtgHaHU?rs=1&pid=ImgDetMain&o=7&rm=3">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://foliagefriend.com/wp-content/uploads/2023/04/Pink-Carnation-Flowers-5.jpeg" alt="Pink Carnations" />
+      <div class="product-info">
+        <h3>Pink Carnations</h3>
+        <p>$70.00</p>
+        <button data-name="Pink Carnations" data-price="70" data-image="https://foliagefriend.com/wp-content/uploads/2023/04/Pink-Carnation-Flowers-5.jpeg">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Blossom Boutique | Bloom With Love
+</footer>
+
+<script>
+// Add to Cart functionality
+const buttons = document.querySelectorAll('button[data-name]');
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    const name = button.dataset.name;
+    const price = parseFloat(button.dataset.price);
+    const img = button.dataset.img;
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    cart.push({img, name, price });
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    alert(`${name} has been added to your cart!`);
+  });
+});
+</script>
+
+</body>
+</html>

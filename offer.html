@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Offers | Blossom Boutique</title>
+<style>
+/* ----------------- GLOBAL ----------------- */
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body {
+  background:#fffaf5;
+  color:#333;
+}
+
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+/* ----------------- HEADER ----------------- */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 10%;
+  background:rgba(255,255,255,0.95);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+header h1 {
+  font-size:2rem;
+  color:#b56576;
+} 
+
+nav a {
+  margin-left:20px;
+  font-weight:bold;
+  color:#333;
+  position:relative;
+}
+
+nav a::after {
+  content:"";
+  position:absolute;
+  width:0;
+  height:2px;
+  background:#b56576;
+  bottom:-5px;
+  left:0;
+  transition:0.3s;
+}
+
+nav a:hover::after {
+  width:100%;
+}
+
+/* ----------------- HERO ----------------- */
+.hero {
+  height:40vh;
+  background:url('https://images.unsplash.com/photo-1565035404501-1800c5b7f514') no-repeat center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  padding:0 10%;
+}
+
+.hero h2 {
+  font-size:3rem;
+  text-shadow:2px 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ----------------- OFFERS GRID ----------------- */
+.offers {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  padding:50px 10%;
+}
+
+.offer-card {
+  background:#ffeef2;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  text-align:center;
+  transition:0.3s;
+  padding:20px;
+}
+
+.offer-card:hover {
+  transform:translateY(-10px);
+}
+
+.offer-card img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+.offer-card h3 {
+  color:#b56576;
+  margin-bottom:10px;
+}
+
+.offer-card p {
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+.offer-card a {
+  padding:10px 25px;
+  background:#b56576;
+  color:white;
+  border-radius:25px;
+  display:inline-block;
+  transition:0.3s;
+}
+
+.offer-card a:hover {
+  background:#7b2d26;
+}
+
+/* ----------------- FOOTER ----------------- */
+footer {
+  background:#b56576;
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:50px;
+}
+
+/* ----------------- RESPONSIVE ----------------- */
+@media(max-width:768px){
+  .hero h2 {
+    font-size:2rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Blossom Boutique</h1>
+  <nav>
+    <nav>
+  
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="category.html">Categories</a>
+    <a href="offer.html">Offers</a>
+    <a href="cart.html">Cart</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="contact.html">Contact</a>
+    </nav>
+  
+</nav>
+</header>
+<section class="hero">
+  <h2>Special Offers </h2>
+</section>
+
+<section class="offers">
+
+  <div class="offer-card">
+    <img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/spring-sale-poster-template-design-4f863ab9cc4ffea60686306db1388e0d_screen.jpg?ts=1678243589">
+    <h3>Spring Bloom Sale</h3>
+    <p>Get 25% off all spring bouquets</p>
+    <a href="shop.html">Shop Now</a>
+  </div>
+
+  <div class="offer-card">
+    <img src="roses.png">
+    <h3>Romantic Roses Combo</h3>
+    <p>Buy 2 bouquets, get 1 free</p>
+    <a href="shop.html">Shop Now</a>
+  </div>
+
+  <div class="offer-card">
+    <img src="https://png.pngtree.com/png-clipart/20230413/original/pngtree-free-delivery-icon-vector-png-image_9052700.png">
+    <h3>Free Delivery</h3>
+    <p>On all orders above $100</p>
+    <a href="shop.html">Shop Now</a>
+  </div>
+
+  <div class="offer-card">
+    <img src="boutquet.png">
+    <h3>Gift Combo Offer</h3>
+    <p>Bouquet + Chocolate for $200</p>
+    <a href="shop.html">Shop Now</a>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Blossom Boutique | Bloom With Love 
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Blossom Boutique</title>
+
+<style>
+/* ------------------- GLOBAL ------------------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:linear-gradient(135deg,#fffaf5,#ffeef2);
+  overflow-x:hidden;
+}
+
+/* ------------------- NAV ------------------- */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(10px);
+  padding:15px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+header h1{
+  color:#b56576;
+}
+
+nav a{
+  margin-left:20px;
+  text-decoration:none;
+  color:#333;
+  font-weight:bold;
+  position:relative;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  width:0%;
+  height:2px;
+  left:0;
+  bottom:-5px;
+  background:#b56576;
+  transition:0.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+/* ------------------- HERO ------------------- */
+.hero{
+  height:40vh;
+  background: url('https://img.freepik.com/premium-photo/pink-rose-background-hd-rose-wallpaper-presentation-template_1003829-281560.jpg?w=2000') no-repeat center center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  margin-top:70px;
+}
+
+.hero h2{
+  font-size:3rem;
+}
+
+.hero p{
+  margin-top:15px;
+  font-size:1.2rem;
+}
+
+/* ------------------- FILTER ------------------- */
+.filter{
+  text-align:center;
+  margin:50px 0 20px;
+}
+
+.filter button{
+  padding:10px 20px;
+  margin:0 10px;
+  border:none;
+  border-radius:25px;
+  background:#b56576;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.filter button:hover,
+.filter button.active{
+  background:#7b2d26;
+}
+
+/* ------------------- PRODUCTS GRID ------------------- */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  padding:0 10%;
+  margin-bottom:50px;
+}
+
+.product-card{
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  position:relative;
+  transition:0.3s;
+}
+
+.product-card:hover{
+  transform:scale(1.05);
+}
+
+.product-card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.product-info{
+  padding:20px;
+  text-align:center;
+}
+
+.product-info h3{
+  color:#b56576;
+  margin-bottom:10px;
+}
+
+.product-info p{
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+.product-info button{
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  background:#b56576;
+  color:white;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+
+.product-info button:hover{
+  background:#7b2d26;
+}
+
+/* ------------------- MODAL ------------------- */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:10000;
+}
+
+.modal-content{
+  background:white;
+  width:400px;
+  border-radius:15px;
+  text-align:center;
+  padding:30px;
+  position:relative;
+}
+
+.modal-content img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+.modal-content h3{
+  color:#b56576;
+  margin-bottom:10px;
+}
+
+.modal-content p{
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ------------------- FOOTER ------------------- */
+footer{
+  background:#b56576;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* ------------------- ANIMATIONS ------------------- */
+button span{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.6);
+  transform:scale(0);
+  animation:ripple 0.6s linear;
+}
+
+@keyframes ripple{
+  to{
+    transform:scale(4);
+    opacity:0;
+  }
+}
+
+/* ------------------- RESPONSIVE ------------------- */
+@media(max-width:768px){
+  .hero h2{
+    font-size:2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blossom Boutique</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="category.html">Categories</a>
+    <a href="offer.html">Offers</a>
+    <a href="cart.html">Cart</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Bloom With Our Flowers </h2>
+  <p>Handpicked bouquets for every special moment</p>
+</section>
+
+<section class="filter">
+  <button class="filter-btn active" data-category="all">All</button>
+  <button class="filter-btn" data-category="roses">Roses</button>
+  <button class="filter-btn" data-category="tulips">Tulips</button>
+  <button class="filter-btn" data-category="lilies">Lilies</button>
+</section>
+
+<section class="products">
+  <!-- Product 1 -->
+  <div class="product-card" data-category="roses">
+    <img src="https://ih1.redbubble.net/image.70271946.9446/flat,1000x1000,075,f.jpg">
+    <div class="product-info">
+      <h3>Romantic Roses</h3>
+      <p>$300</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product-card" data-category="tulips">
+    <img src="https://i.etsystatic.com/23209409/r/il/4140e6/5342055889/il_600x600.5342055889_wqtp.jpg">
+    <div class="product-info">
+      <h3>Sunny Tulips</h3>
+      <p>$140</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product-card" data-category="lilies">
+    <img src="https://media.istockphoto.com/id/924978658/photo/lilly-pink-flowers-in-the-nature-garden-romance-nature-flowers-blooming-in-the-garden.jpg?s=612x612&w=0&k=20&c=_RKdkHqFEu2W8KLpaAvUfjtKLbcjfspW5zwqlL6ho-0=">
+    <div class="product-info">
+      <h3>Elegant Lilies</h3>
+      <p>$160</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div>
+
+<div class="product-card" data-category="roses">
+    <img src="https://beautifulflowersbystacey.com.au/wp-content/uploads/2022/08/Classic-dozen-romantic-roses-bouquet-only-reds-scaled.jpg">
+    <div class="product-info">
+      <h3>Red Roses Bouquet</h3>
+      <p>$200.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div>
+  <div class="product-card" data-category="roses">
+    <img src="https://img.freepik.com/premium-photo/pink-roses-white-background_6724-25659.jpg">
+    <div class="product-info">
+      <h3>Hybrid Tea Roses</h3>
+      <p>$60.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div><div class="product-card" data-category="roses">
+    <img src="https://www.thespruce.com/thmb/yFtQj5qYv6rIBzfukY_IDYs60dw=/4288x2848/filters:fill(auto,1)/floribunda-rose-varieties-4140326-hero-1f3a83a690944fe8b7fea3c58b359847.JPG">
+    <div class="product-info">
+      <h3>Floribunda Roses</h3>
+      <p>$150.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div><div class="product-card" data-category="roses">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.55rRu3IBNB-dANx4dPGHFAHaHa?pid=ImgDet&w=187&h=187&c=7&dpr=1.3&o=7&rm=3">
+    <div class="product-info">
+      <h3>Grandiflora Roses</h3>
+      <p>$39.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div>
+  </div><div class="product-card" data-category="tulips">
+    <img src="https://www.tulipworld.com/Shared/Images/Product/Princelicious-Tulip-Blend/39123-princelicious.jpg">
+    <div class="product-info">
+      <h3>Single Early Tulips</h3>
+      <p>$39.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div></div><div class="product-card" data-category="Tulips">
+    <img src="https://img.crocdn.co.uk/images/products2/pl/20/00/05/02/pl2000050251.jpg?width=940&height=940">
+    <div class="product-info">
+      <h3>Double Early Tulips</h3>
+      <p>$39.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div>
+  <div class="product-card" data-category="tulips">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.q9xU1XH1S-Ck7EudvxejpQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3">
+    <div class="product-info">
+      <h3>Triumph Tulips</h3>
+      <p>$39.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div>
+  <div class="product-card" data-category="lilies">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.jZJRSG3Oo7Vu1_dZ2_EVgQHaE9?rs=1&pid=ImgDetMain&o=7&rm=3">
+    <div class="product-info">
+      <h3>Asiatic Lilies</h3>
+      <p>$39.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+    </div>
+    <div class="product-card" data-category="lilies">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.5yu5mggQvZdPHNwnNG_wvQHaHa?w=646&h=646&rs=1&pid=ImgDetMain&o=7&rm=3">
+    <div class="product-info">
+      <h3>Oriental Lilies</h3>
+      <p>$39.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div> 
+   </div>
+   <div class="product-card" data-category="tulips">
+    <img src="https://media.istockphoto.com/id/1145222293/photo/beautiful-bouquet-of-tulips-nature-background-image.jpg?s=170667a&w=0&k=20&c=algVv8HZXgJkoMsNsEzYLJJH8NdJQuLnBA9gFw0S8go=">
+    <div class="product-info">
+      <h3>Fringed Tulips</h3>
+      <p>$39.99</p>
+      <button onclick="openModal(this)">Quick View</button>
+    </div>
+  </div>
+</section>
+<!-- Quick View Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✖</span>
+    <img src="" id="modalImg">
+    <h3 id="modalTitle"></h3>
+    <p id="modalPrice"></p>
+    <button id="addToCartBtn">Add to Cart</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 Blossom Boutique | Bloom With Love 
+</footer>
+
+<script>
+/* ---------------- FILTER ---------------- */
+const filterBtns=document.querySelectorAll(".filter-btn");
+const products=document.querySelectorAll(".product-card");
+
+filterBtns.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    filterBtns.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const category=btn.getAttribute("data-category").toLowerCase();
+
+    products.forEach(p=>{
+      const prodCat = p.getAttribute("data-category").toLowerCase();
+      if(category==="all" || prodCat===category){
+        p.style.display="block";
+      } else {
+        p.style.display="none";
+      }
+    });
+  });
+});
+
+/* ---------------- MODAL ---------------- */
+const modal=document.getElementById("modal");
+const modalImg=document.getElementById("modalImg");
+const modalTitle=document.getElementById("modalTitle");
+const modalPrice=document.getElementById("modalPrice");
+const addToCartBtn = document.getElementById("addToCartBtn");
+
+function openModal(button){
+  const card = button.closest(".product-card");
+  modalImg.src = card.querySelector("img").src;
+  modalTitle.textContent = card.querySelector("h3").textContent;
+  modalPrice.textContent = card.querySelector("p").textContent.replace("$","");
+  modal.style.display = "flex";
+
+  // Store current product info
+  addToCartBtn.dataset.img = modalImg.src;
+  addToCartBtn.dataset.name = modalTitle.textContent;
+  addToCartBtn.dataset.price = parseFloat(modalPrice.textContent);
+}
+
+addToCartBtn.addEventListener("click", ()=>{
+  const img = addToCartBtn.dataset.img;
+  const name = addToCartBtn.dataset.name;
+  const price = parseFloat(addToCartBtn.dataset.price);
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let existing = cart.find(item=>item.name===name);
+  if(existing){
+    existing.quantity += 1;
+  } else {
+    cart.push({img,name,price,quantity:1});
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${name} added to cart 🌸`);
+  closeModal();
+});
+
+function closeModal(){
+  modal.style.display="none";
+}
+
+/* ---------------- RIPLE EFFECT ---------------- */
+document.querySelectorAll("button").forEach(button=>{
+  button.addEventListener("click",function(e){
+    const circle=document.createElement("span");
+    const d=Math.max(this.clientWidth,this.clientHeight);
+    circle.style.width=circle.style.height=d+"px";
+    circle.style.left=e.clientX-this.offsetLeft-d/2+"px";
+    circle.style.top=e.clientY-this.offsetTop-d/2+"px";
+    this.appendChild(circle);
+    setTimeout(()=>circle.remove(),600);
+  });
+});
+</script>
+
+</body>
+</html>

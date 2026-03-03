@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Blossom Boutique</title>
+
+<style>
+
+/* ---------------- GLOBAL ---------------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ffd6e0,#fff5f9,#ffeef2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Floating Flowers Background */
+.flower{
+  position:absolute;
+  font-size:24px;
+  animation:float 10s linear infinite;
+  opacity:0.3;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(0deg);}
+  100%{transform:translateY(-10vh) rotate(360deg);}
+}
+
+/* ---------------- CONTAINER ---------------- */
+.container{
+  width:90%;
+  max-width:1000px;
+  display:flex;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  overflow:hidden;
+}
+
+
+/* Back to Home Button */
+.home-btn{
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:#b56576;
+  color:white;
+  padding:8px 18px;
+  border-radius:25px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:0.3s ease;
+  z-index:1000;
+}
+
+.home-btn:hover{
+  background:#7b2d26;
+  transform:translateY(-2px);
+}
+
+/* LEFT INFO PANEL */
+.info{
+  flex:1;
+  background:linear-gradient(135deg,#b56576,#ff8fab);
+  color:white;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.info h2{
+  font-size:2.2rem;
+  margin-bottom:20px;
+}
+
+.info p{
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+/* FORM SECTION */
+.form-section{
+  flex:1;
+  padding:40px;
+  background:white;
+}
+
+.form-section h2{
+  margin-bottom:20px;
+  color:#b56576;
+  
+}
+
+/* INPUT GROUP */
+.input-group{
+  position:relative;
+  margin-bottom:25px;
+}
+
+.input-group input,
+.input-group textarea{
+  width:100%;
+  padding:12px;
+  border:2px solid #ddd;
+  border-radius:8px;
+  outline:none;
+  transition:0.3s;
+}
+
+.input-group label{
+  position:absolute;
+  top:50%;
+  left:12px;
+  transform:translateY(-50%);
+  background:white;
+  padding:0 5px;
+  color:#888;
+  transition:0.3s;
+  pointer-events:none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+  border-color:#b56576;
+}
+
+.input-group input:focus + label,
+.input-group textarea:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:not(:placeholder-shown) + label{
+  top:-10px;
+  font-size:12px;
+  color:#b56576;
+}
+
+/* CHARACTER COUNTER */
+.counter{
+  font-size:12px;
+  text-align:right;
+  color:#888;
+}
+
+/* BUTTON */
+button{
+  position:relative;
+  padding:12px 25px;
+  border:none;
+  background:#b56576;
+  color:white;
+  border-radius:25px;
+  cursor:pointer;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#7b2d26;
+}
+
+/* Ripple Effect */
+button span{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.6);
+  transform:scale(0);
+  animation:ripple 0.6s linear;
+}
+
+@keyframes ripple{
+  to{
+    transform:scale(4);
+    opacity:0;
+  }
+}
+
+/* SUCCESS POPUP */
+.success{
+  position:fixed;
+  top:20px;
+  right:-300px;
+  background:#b56576;
+  color:white;
+  padding:15px 25px;
+  border-radius:8px;
+  transition:0.5s;
+}
+
+.success.show{
+  right:20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .container{
+    flex-direction:column;
+  }
+  body{
+    overflow:auto;
+    padding:20px;
+  }
+}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="home-btn">← Back to Home</a>
+
+<div class="container">
+
+  <div class="info">
+    <h2>Let's Bloom Together </h2>
+    <p>Have a question about our bouquets?</p>
+    <p>Need help with a custom floral arrangement?</p>
+    <p>We're here to make your moments blossom beautifully.</p>
+  </div>
+
+  <div class="form-section">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+
+      <div class="input-group">
+        <input type="text" id="name" placeholder=" " required>
+        <label>Your Name</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="email" placeholder=" " required>
+        <label>Your Email</label>
+      </div>
+
+      <div class="input-group">
+        <textarea id="message" rows="4" placeholder=" " maxlength="200" required></textarea>
+        <label>Your Message</label>
+      </div>
+      <div class="counter"><span id="charCount">0</span>/200 characters</div>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+  </div>
+
+</div>
+
+<div class="success" id="successMsg">
+  🌸 Message Sent Successfully!
+</div>
+
+<script>
+
+/* Character Counter */
+const message=document.getElementById("message");
+const charCount=document.getElementById("charCount");
+
+message.addEventListener("input",()=>{
+  charCount.textContent=message.value.length;
+});
+
+/* Form Validation & Success */
+const form=document.getElementById("contactForm");
+const success=document.getElementById("successMsg");
+
+form.addEventListener("submit",(e)=>{
+  e.preventDefault();
+
+  const name=document.getElementById("name").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const messageText=message.value.trim();
+
+  if(name.length<3){
+    alert("Name must be at least 3 characters.");
+    return;
+  }
+
+  if(!email.includes("@")){
+    alert("Enter a valid email.");
+    return;
+  }
+
+  if(messageText.length<10){
+    alert("Message must be at least 10 characters.");
+    return;
+  }
+
+  success.classList.add("show");
+  setTimeout(()=>success.classList.remove("show"),3000);
+  form.reset();
+  charCount.textContent="0";
+});
+
+/* Ripple Effect */
+const button=document.querySelector("button");
+
+button.addEventListener("click",function(e){
+  const circle=document.createElement("span");
+  const diameter=Math.max(this.clientWidth,this.clientHeight);
+  circle.style.width=circle.style.height=diameter+"px";
+  circle.style.left=e.clientX-this.offsetLeft-diameter/2+"px";
+  circle.style.top=e.clientY-this.offsetTop-diameter/2+"px";
+  this.appendChild(circle);
+
+  setTimeout(()=>circle.remove(),600);
+});
+
+</script>
+
+</body>
+</html>
